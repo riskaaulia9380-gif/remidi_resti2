@@ -1,323 +1,85 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EA SPORTS Style Portfolio</title>
-  <style>
-    /* RESET & CORE STYLES */
-    * {
-      
-      font-family: 'Fifa
-      top: -20%;
-      left: -20%;
-      width: 140%;
-      height: 140%;
-      background: radial-gradient(circle at 50% 50%, rgba(0, 255, 204, 0.15), rgba(0, 0, 0, 0.95));
-      z-index: -1;
-      animation: pulseBg 8s infinite alternate ease-in-out;
-    }
-
-    @keyframes pulseBg {
-      0% { transform: scale(1); filter: hue-rotate(0deg); }
-      100% { transform: scale(1.05); filter: hue-rotate(40deg); }
-    }
-
-    /* NAVBAR / GAME MENU HEADER */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 50px;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .brand {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #00ffcc;
-      text-transform: uppercase;
-      font-style: italic;
-    }
-
-    .brand span {
-      color: #fff;
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-    }
-
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 10px 24px;
-      font-weight: bold;
-      text-transform: uppercase;
-      cursor: pointer;
-      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-      transition: all 0.3s ease;
-    }
-
-    .nav-btn:hover, .nav-btn.active {
-      background: #00ffcc;
-      color: #000;
-      transform: skewX(-10deg) scale(1.05);
-      box-shadow: 0 0 15px #00ffcc;
-    }
-
-    /* CONTAINER & SECTIONS */
-    main {
-      padding: 50px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section {
-      display: none;
-      animation: slideIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(40px) skewY(2deg);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) skewY(0deg);
-      }
-    }
-
-    /* EA CARD / TILE STYLES */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 25px;
-      margin-top: 30px;
-    }
-
-    .ea-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 30px;
-      position: relative;
-      overflow: hidden;
-      clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
-      transition: all 0.3s ease;
-    }
-
-    .ea-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.2), transparent);
-      transition: 0.5s;
-    }
-
-    .ea-card:hover::before {
-      left: 100%;
-    }
-
-    .ea-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      border-color: #00ffcc;
-      box-shadow: 0 10px 30px rgba(0, 255, 204, 0.2);
-    }
-
-    /* STATS / RATING BADGE STYLE */
-    .stat-badge {
-      display: inline-block;
-      background: #00ffcc;
-      color: #000;
-      font-size: 36px;
-      font-weight: 900;
-      padding: 5px 15px;
-      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: 48px;
-      text-transform: uppercase;
-      font-style: italic;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-      text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
-    }
-
-    h2 {
-      font-size: 28px;
-      text-transform: uppercase;
-      font-style: italic;
-      color: #00ffcc;
-      margin-bottom: 20px;
-    }
-
-    p {
-      line-height: 1.6;
-      color: #ccc;
-    }
-
-    /* FORM STYLING FOR CONTACT */
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 15px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      font-size: 16px;
-      outline: none;
-      transition: 0.3s;
-    }
-
-    input:focus, textarea:focus {
-      border-color: #00ffcc;
-      box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
-    }
-
-    .submit-btn {
-      background: #00ffcc;
-      color: #000;
-      border: none;
-      padding: 15px 40px;
-      font-weight: 900;
-      font-size: 18px;
-      text-transform: uppercase;
-      cursor: pointer;
-      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-      transition: 0.3s ease;
-    }
-
-    .submit-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 20px #00ffcc;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMKM Ayam Kalio-khasminangkabau</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="bg-glow"></div>
+    <header>
+        <h1>Kalio Ayam</h1>
+        <p>Kalio Ayam lezat dengan cita rasa khas minangkabau</p>
+    </header>
 
-  <!-- HEADER / NAVIGATION MENU -->
-  <header>
-    <div class="brand">EA <span>PORTFOLIO</span></div>
     <nav>
-      <button class="nav-btn active" onclick="switchTab('profil', this)">PROFIL</button>
-      <button class="nav-btn" onclick="switchTab('riwayat', this)">RIWAYAT</button>
-      <button class="nav-btn" onclick="switchTab('kontak', this)">KONTAK</button>
+        <a href="index.html">Beranda</a>
+        <a href="profile.html">Profil</a>
+        <a href="produk.html">Produk</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
     </nav>
-  </header>
 
-  <main>
-    <!-- TAB PROFIL -->
-    <section id="profil" class="section active">
-      <div class="stat-badge">99</div>
-      <h1>ILHAM MAULANA</h1>
-      <p style="font-size: 20px; color: #00ffcc; margin-bottom: 20px;">FULL-STACK DEVELOPER / CREATIVE DESIGNER</p>
+    <main>
+        <section class="hero">
+            <h2>Selamat datang di makanan khas minangkabau,sumatera barat</h2>
+            <p>Nikmati kelezatan Kalio Ayam  dengan bumbu rempah pilihan
+                dan santan berkualitas.
+                Dimasak dengan cara tradisional sehingga menghasilkan rasa gurih
+                ,lezat, dan aroma rempah yang mengunggah selera.</p>
+            
+            <a href="produk.html" class="tombol">Lihat Produk</a>
+        </section>
 
-      <div class="grid">
-        <div class="ea-card">
-          <h2>TENTANG SAYA</h2>
-          <p>Pengembang web dinamis yang berfokus pada performa tinggi, animasi modern, dan antarmuka interaktif bergaya game.</p>
-        </div>
-        <div class="ea-card">
-          <h2>SKILL STATS</h2>
-          <p><strong>HTML/CSS:</strong> 95 PAC</p>
-          <p><strong>JavaScript:</strong> 90 SHO</p>
-          <p><strong>UI/UX Design:</strong> 92 PAS</p>
-          <p><strong>React/Node:</strong> 88 DRI</p>
-        </div>
-        <div class="ea-card">
-          <h2>PLAYSTYLE</h2>
-          <p>Membuat pengalaman pengguna yang lancar, responsif, serta kaya visual dengan standar kualitas tinggi.</p>
-        </div>
-      </div>
-    </section>
+        <section>
+            <h2>Mengapa Memilih Kalio Ayam kami</h2>
 
-    <!-- TAB RIWAYAT -->
-    <section id="riwayat" class="section">
-      <h1>CAREER MODE</h1>
-      <p style="margin-bottom: 20px;">Jejak langkah dan pencapaian profesional.</p>
+            <article class="kartu">
+                <h3>Bahan Berkualitas</h3>
+                <p>Menggunakan ayam segar, santan pilihan, dan rempah-rempah alami.</p>
+            </article>
 
-      <div class="grid">
-        <div class="ea-card">
-          <div class="stat-badge" style="font-size: 20px;">2024 - Sekarang</div>
-          <h2>Lead Developer</h2>
-          <p>Mengelola pembuatan aplikasi web skala besar dengan fokus pada animasi dan optimasi performa UI.</p>
-        </div>
-        <div class="ea-card">
-          <div class="stat-badge" style="font-size: 20px;">2022 - 2024</div>
-          <h2>Frontend Specialist</h2>
-          <p>Mengembangkan komponen antarmuka dinamis dan animasi mikro untuk berbagai proyek interaktif.</p>
-        </div>
-        <div class="ea-card">
-          <div class="stat-badge" style="font-size: 20px;">2020 - 2022</div>
-          <h2>Web Designer</h2>
-          <p>Merancang tata letak dan aset visual untuk kebutuhan *branding* dan promosi digital.</p>
-        </div>
-      </div>
-    </section>
+            <article class="kartu">
+                <h3>Bumbu khas Minang</h3>
+                <p>Diolah dengan bumbu khas minangkbau yang menghasilkan rasa gurih
+                    dan kaya rempah.</p>
+                
+            </article>
 
-    <!-- TAB KONTAK -->
-    <section id="kontak" class="section">
-      <h1>PRESS START TO CONNECT</h1>
-      <p style="margin-bottom: 30px;">Kirimkan pesan untuk memulai kolaborasi atau proyek baru.</p>
+            <article class="kartu">
+                <h3>Harga Terjangkau</h3>
+                <p>Menawarkan kalio ayam berkualitas dengan harga yang ramah 
+                    di kantong.</p>
+                
+            </article>
+        </section>
+        <section id="produk">
+            <h2>Produk Kami</h2>
+            <article class="kartu">
+                <h3>Kalio Ayam</h3>
+                <p>Potongan atam empuk dengan kuah kental, gurih
+                    dan kaya akan bumbu rempah.</p>
+                    <p><strong>Harga Rp.20.000 / porsi</strong></p>              
+            </article>
+        </section>
+        <section id="galeri">
+            <h2>Galeri Kalio ayam</h2>
+            <p>Lihat kelezaan Kalio Ayam khas minangkabau,sumatera,barat
+                yang dimasak dengan bhan segar dan bumbu rempah pilihan.</p>
+        </section>
+        <section id="kotak">
+            <h2>Hubungi Kami</h2>
+            <p>Tertarik menikmati Kalio Ayam kami?
+                Silahkan hubungi kami untuk pesemesanan
+            </p>
+            <p>WhastApp: 085844647829</p>
+        </section>
+    </main>
 
-      <div class="ea-card" style="max-width: 600px; margin: 0 auto;">
-        <form onsubmit="handleSubmit(event)">
-          <div class="form-group">
-            <input type="text" placeholder="NAMA LENGKAP" required>
-          </div>
-          <div class="form-group">
-            <input type="email" placeholder="ALAMAT EMAIL" required>
-          </div>
-          <div class="form-group">
-            <textarea rows="5" placeholder="PESAN ANDA" required></textarea>
-          </div>
-          <button type="submit" class="submit-btn">KIRIM PESAN</button>
-        </form>
-      </div>
-    </section>
-  </main>
+    <footer>
+        <p>&copy; 2026 Rasa Nusantara | UMKM Kalio Ayam</p>
+    </footer>
 
-  <script>
-    // PERPINDAHAN TAB / MENU
-    function switchTab(tabId, element) {
-      document.querySelectorAll('.section').forEach(sec => {
-        sec.classList.remove('active');
-      });
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-
-      document.getElementById(tabId).classList.add('active');
-      element.classList.add('active');
-    }
-
-    // HANDLER FORM KONTAK
-    function handleSubmit(e) {
-      e.preventDefault();
-      alert("Pesan berhasil dikirim!");
-    }
-  </script>
 </body>
 </html>
